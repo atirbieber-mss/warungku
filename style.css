@@ -62,3 +62,68 @@
   .stat-card strong { font-size: clamp(9px, 2.55vw, 13px) !important; white-space: nowrap !important; overflow-wrap: normal !important; word-break: keep-all !important; }
   .stat-card small { font-size: clamp(6px, 1.7vw, 8px) !important; white-space: nowrap !important; }
 }
+
+/* Final mobile fix for V2: give the currency statistic the full card width. */
+@media (max-width: 700px) {
+  .stat-card:has(#totalValue) {
+    gap: 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .stat-card:has(#totalValue) .stat-icon {
+    display: none !important;
+  }
+  .stat-card:has(#totalValue) > div:last-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+  }
+  .stat-card #totalValue {
+    display: block !important;
+    width: 100% !important;
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    letter-spacing: -0.45px !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+}
+
+
+/* V2.3: larger, readable mobile statistics */
+@media (max-width: 700px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  .stat-card {
+    min-height: 88px !important;
+    padding: 13px 11px !important;
+    gap: 9px !important;
+    overflow: visible !important;
+  }
+  .stat-card .stat-icon {
+    display: grid !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 14px !important;
+  }
+  .stat-card > div:last-child { min-width: 0 !important; flex: 1 1 auto !important; }
+  .stat-card span { font-size: 10px !important; white-space: normal !important; }
+  .stat-card strong { font-size: 19px !important; line-height: 1.2 !important; white-space: nowrap !important; letter-spacing: -.45px !important; }
+  .stat-card small { font-size: 9px !important; white-space: normal !important; }
+  .stat-card:has(#totalValue) {
+    grid-column: 1 / -1 !important;
+    min-height: 82px !important;
+    padding: 13px 15px !important;
+  }
+  .stat-card:has(#totalValue) #totalValue {
+    font-size: clamp(19px, 5.2vw, 24px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.6px !important;
+    white-space: nowrap !important;
+  }
+}
