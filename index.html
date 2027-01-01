@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb"><title>WarungKu — Daftar Barang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="#" aria-label="WarungKu beranda"><span class="brand-mark">W</span><span><b>WarungKu</b><small>Kelola warung lebih mudah</small></span></a>
+      <div class="top-actions"><span class="status-dot"></span><span class="saved-label">Tersimpan otomatis</span><button class="icon-btn" id="exportBtn" title="Ekspor data" aria-label="Ekspor data">⇩</button></div>
+    </header>
+
+    <section class="hero">
+      <div><p class="eyebrow">DASHBOARD WARUNG</p><h1>Daftar barang <span>& harga jual</span></h1><p class="hero-copy">Catat produk, atur harga, dan temukan barang dengan cepat.</p></div>
+      <button class="primary-btn" id="addBtn"><span>＋</span> Tambah barang</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Ringkasan inventaris">
+      <article class="stat-card glass"><div class="stat-icon purple">▦</div><div><span>Total barang</span><strong id="totalItems">0</strong><small>Produk terdaftar</small></div></article>
+      <article class="stat-card glass"><div class="stat-icon blue">⌕</div><div><span>Total stok</span><strong id="totalStock">0</strong><small>Unit tersedia</small></div></article>
+      <article class="stat-card glass"><div class="stat-icon green">Rp</div><div><span>Nilai harga jual</span><strong id="totalValue">Rp0</strong><small>Harga × stok</small></div></article>
+    </section>
+
+    <section class="inventory glass">
+      <div class="section-heading"><div><p class="eyebrow">INVENTARIS</p><h2>Semua barang</h2></div><button class="secondary-btn" id="importBtn">⇧ Impor data</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama barang atau kategori…" autocomplete="off"><kbd>⌕</kbd></label><select id="categoryFilter" aria-label="Filter kategori"><option value="all">Semua kategori</option></select><select id="sortFilter" aria-label="Urutkan barang"><option value="name-asc">Nama A–Z</option><option value="name-desc">Nama Z–A</option><option value="price-asc">Harga terendah</option><option value="price-desc">Harga tertinggi</option><option value="stock-asc">Stok terendah</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>BARANG</th><th>KATEGORI</th><th>HARGA JUAL</th><th>STOK</th><th class="action-head">AKSI</th></tr></thead><tbody id="itemTable"></tbody></table><div class="empty-state" id="emptyState"><div class="empty-icon">▤</div><b>Belum ada barang</b><p>Tambahkan barang pertama untuk mulai mengelola daftar warung.</p><button class="primary-btn small" id="emptyAddBtn">＋ Tambah barang</button></div></div>
+      <footer class="table-footer"><span id="resultCount">Menampilkan 0 barang</span><span>Data tersimpan di perangkat ini</span></footer>
+    </section>
+    <footer class="app-footer">WarungKu <span>•</span> Sederhana, rapi, praktis.</footer>
+  </main>
+
+  <dialog id="itemDialog" class="item-dialog glass-dialog">
+    <form id="itemForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow" id="dialogEyebrow">PRODUK BARU</p><h2 id="dialogTitle">Tambah barang</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Tutup">×</button></div>
+      <input type="hidden" id="itemId">
+      <label class="field">Nama barang <span>*</span><input id="itemName" maxlength="70" placeholder="Contoh: Mi instan" required></label>
+      <div class="form-row"><label class="field">Kategori<select id="itemCategory"><option value="Sembako">Sembako</option><option value="Makanan">Makanan</option><option value="Minuman">Minuman</option><option value="Kebutuhan rumah">Kebutuhan rumah</option><option value="Lainnya">Lainnya</option></select></label><label class="field">Stok<input id="itemStock" type="number" min="0" step="1" value="0" required></label></div>
+      <label class="field">Harga jual (Rp) <span>*</span><input id="itemPrice" type="number" min="0" step="1" placeholder="Contoh: 3500" required></label>
+      <label class="field">Catatan <small>(opsional)</small><textarea id="itemNote" rows="2" maxlength="160" placeholder="Contoh: ukuran besar, rasa cokelat…"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Batal</button><button type="submit" class="primary-btn" id="saveBtn">Simpan barang</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body></html>
