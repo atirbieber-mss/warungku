@@ -10,7 +10,7 @@
   <main class="app-shell">
     <header class="topbar glass">
       <a class="brand" href="#" aria-label="WarungKu beranda"><span class="brand-mark">W</span><span><b>WarungKu</b><small>Kelola warung lebih mudah</small></span></a>
-      <div class="top-actions"><span class="status-dot"></span><span class="saved-label">Tersimpan otomatis</span><button class="icon-btn" id="exportBtn" title="Ekspor data" aria-label="Ekspor data">⇩</button></div>
+      <div class="top-actions"><span class="status-dot"></span><span class="saved-label">Tersimpan otomatis</span><button class="export-btn" id="exportBtn" title="Unduh cadangan data"><span aria-hidden="true">⇩</span><b>Ekspor data</b></button></div>
     </header>
 
     <section class="hero">
@@ -27,8 +27,8 @@
     <section class="inventory glass">
       <div class="section-heading"><div><p class="eyebrow">INVENTARIS</p><h2>Semua barang</h2></div><button class="secondary-btn" id="importBtn">⇧ Impor data</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
       <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama barang atau kategori…" autocomplete="off"><kbd>⌕</kbd></label><select id="categoryFilter" aria-label="Filter kategori"><option value="all">Semua kategori</option></select><select id="sortFilter" aria-label="Urutkan barang"><option value="name-asc">Nama A–Z</option><option value="name-desc">Nama Z–A</option><option value="price-asc">Harga terendah</option><option value="price-desc">Harga tertinggi</option><option value="stock-asc">Stok terendah</option></select></div>
-      <div class="table-wrap"><table><thead><tr><th>BARANG</th><th>KATEGORI</th><th>HARGA JUAL</th><th>STOK</th><th class="action-head">AKSI</th></tr></thead><tbody id="itemTable"></tbody></table><div class="empty-state" id="emptyState"><div class="empty-icon">▤</div><b>Belum ada barang</b><p>Tambahkan barang pertama untuk mulai mengelola daftar warung.</p><button class="primary-btn small" id="emptyAddBtn">＋ Tambah barang</button></div></div>
-      <footer class="table-footer"><span id="resultCount">Menampilkan 0 barang</span><span>Data tersimpan di perangkat ini</span></footer>
+      <div class="table-wrap"><table id="desktopTable"><thead><tr><th>BARANG</th><th>KATEGORI</th><th>HARGA JUAL</th><th>STOK</th><th class="action-head">AKSI</th></tr></thead><tbody id="itemTable"></tbody></table><div class="mobile-items" id="mobileItems"></div><div class="empty-state" id="emptyState"><div class="empty-icon">▤</div><b>Belum ada barang</b><p>Tambahkan barang pertama untuk mulai mengelola daftar warung.</p><button class="primary-btn small" id="emptyAddBtn">＋ Tambah barang</button></div></div>
+      <footer class="table-footer"><span id="resultCount">Menampilkan 0 dari 0 barang</span><span>Data tersimpan di perangkat ini</span></footer>
     </section>
     <footer class="app-footer">WarungKu <span>•</span> Sederhana, rapi, praktis.</footer>
   </main>
